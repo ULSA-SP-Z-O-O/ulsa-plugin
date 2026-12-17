@@ -1,0 +1,28 @@
+{
+  "name": "ulsa",
+  "displayName": "Ulsa",
+  "version": "1.0.0",
+  "description": "AI news for your industry and role, inside your assistant. Search Ulsa's archive of AI news stories, read the day's or the week's briefing and feed, see the AI Pulse, and look through a catalog of skills, MCP servers and plugins with their security scans. Read-only. Needs an Ulsa account (Free or Pro).",
+  "author": {
+    "name": "ULSA sp. z o.o.",
+    "email": "support@ulsa.ai",
+    "url": "https://ulsa.ai"
+  },
+  "homepage": "https://ulsa.ai",
+  "repository": "https://github.com/ULSA-SP-Z-O-O/ulsa-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ai-news",
+    "news",
+    "briefing",
+    "research",
+    "industry",
+    "mcp",
+    "skills"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://ulsa.ai/mcp",
+  "supportUrl": "https://ulsa.ai/contact",
+  "privacyPolicyUrl": "https://ulsa.ai/privacy",
+  "termsOfServiceUrl": "https://ulsa.ai/terms"
+}

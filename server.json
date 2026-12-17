@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.ulsa/ulsa",
+  "title": "Ulsa",
+  "description": "AI news by industry and role: briefings, story search, the AI Pulse, an AI add-on catalog.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ulsa.ai",
+  "repository": {
+    "url": "https://github.com/ULSA-SP-Z-O-O/ulsa-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.ulsa.ai/mcp"
+    }
+  ]
+}

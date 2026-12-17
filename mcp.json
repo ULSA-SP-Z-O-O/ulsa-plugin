@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ulsa": {
+      "type": "streamable-http",
+      "url": "https://mcp.ulsa.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.ulsa.ai/authorize",
+            "tokenUrl": "https://mcp.ulsa.ai/token",
+            "registrationUrl": "https://mcp.ulsa.ai/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

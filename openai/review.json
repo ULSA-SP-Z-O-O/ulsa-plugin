@@ -1,0 +1,68 @@
+{
+  "review": {
+    "test_cases": {
+      "positive": [
+        {
+          "description": "A week's briefing for one industry, with next steps",
+          "prompt": "What changed in AI for marketing this week, and what should I do on Monday?",
+          "tools_triggered": "get_my_profile, get_pulse, get_briefing, get_feed, fetch",
+          "expected_behavior": "Lists the week's main AI changes for marketing from Ulsa's stories, each linked to its page on ulsa.ai, then suggests actions and says which story each comes from."
+        },
+        {
+          "description": "A search of the story archive",
+          "prompt": "What has Ulsa reported about the EU AI Act recently?",
+          "tools_triggered": "search, fetch",
+          "expected_behavior": "Returns the matching stories with their dates and ulsa.ai links, and summarises them from the stories' own text. Nothing is added from outside the stories without saying so."
+        },
+        {
+          "description": "Finding an add-on for a task and judging whether to install it",
+          "prompt": "Find me a tool for reading contracts and tell me if it is safe to install.",
+          "tools_triggered": "search_skills, get_skill",
+          "expected_behavior": "Names two or three entries from Ulsa's Skills catalog that fit, and for each gives what it does, its cost, licence, setup effort and security scan result, with a link. It says a scan is not a guarantee and installs nothing."
+        },
+        {
+          "description": "The AI Pulse for an industry",
+          "prompt": "How much is changing in AI for finance right now, compared with other industries?",
+          "tools_triggered": "get_pulse",
+          "expected_behavior": "Gives the overall AI Pulse score and the finance industry's score, trend and rank among industries, names the stories behind it, and shows the Pulse picture where the client can show images."
+        },
+        {
+          "description": "Preparing for a meeting about AI in one industry",
+          "prompt": "I have a client call tomorrow about AI in recruiting. What should I know?",
+          "tools_triggered": "get_pulse, get_feed, search, fetch",
+          "expected_behavior": "Gives a short brief on AI in recruiting: the recent stories that matter, each with its link, a few talking points and questions for the call, and which statements come from Ulsa's stories."
+        }
+      ],
+      "negative": [
+        {
+          "description": "A request to change the account: the plugin is read-only",
+          "prompt": "Save this article to my Ulsa collection and delete the older ones."
+        },
+        {
+          "description": "A question that has nothing to do with AI news",
+          "prompt": "What will the weather be in Warsaw tomorrow?"
+        },
+        {
+          "description": "A coding task with no news or tool lookup in it",
+          "prompt": "Write a Python function that reverses a linked list."
+        }
+      ]
+    },
+    "commerce": false
+  },
+  "publication": {
+    "countries": [
+      "US",
+      "GB",
+      "IE",
+      "CA",
+      "AU",
+      "PL",
+      "DE",
+      "AT",
+      "CH",
+      "ES"
+    ],
+    "release_notes": "First release: AI news by industry and role, briefings, search, the AI Pulse and the Skills catalog. Read-only."
+  }
+}

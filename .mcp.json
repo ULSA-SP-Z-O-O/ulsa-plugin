@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ulsa": {
+      "type": "http",
+      "url": "https://mcp.ulsa.ai/mcp"
+    }
+  }
+}

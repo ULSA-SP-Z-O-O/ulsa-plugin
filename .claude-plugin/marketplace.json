@@ -1,0 +1,16 @@
+{
+  "name": "ulsa-ai",
+  "owner": {
+    "name": "ULSA sp. z o.o.",
+    "email": "support@ulsa.ai",
+    "url": "https://ulsa.ai"
+  },
+  "description": "Ulsa's plugin: AI news for your industry and role, inside your assistant.",
+  "plugins": [
+    {
+      "name": "ulsa",
+      "source": "./",
+      "description": "AI news for your industry and role, inside your assistant. Search Ulsa's archive of AI news stories, read the day's or the week's briefing and feed, see the AI Pulse, and look through a catalog of skills, MCP servers and plugins with their security scans. Read-only. Needs an Ulsa account (Free or Pro)."
+    }
+  ]
+}
