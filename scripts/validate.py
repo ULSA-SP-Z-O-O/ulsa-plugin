@@ -91,9 +91,9 @@ def asset(path: str, field: str, value: object) -> None:
 
 # --- the manifests ---------------------------------------------------------
 
-claude = load(".claude-plugin/plugin.json")
+claude = load("claude/.claude-plugin/plugin.json")
 market = load(".claude-plugin/marketplace.json")
-claude_mcp = load(".mcp.json")
+claude_mcp = load("claude/.mcp.json")
 plugin = load("plugin.json")
 mcp = load("mcp.json")
 review_file = load("openai/review.json")
@@ -106,32 +106,32 @@ version = claude.get("version")
 description = claude.get("description")
 
 if not isinstance(name, str) or not NAME_RE.match(name) or len(name) > 64 or name in RESERVED:
-    bad(".claude-plugin/plugin.json: name must be lowercase letters, digits and single hyphens, and not a reserved word")
+    bad("claude/.claude-plugin/plugin.json: name must be lowercase letters, digits and single hyphens, and not a reserved word")
 if not isinstance(version, str) or not SEMVER_RE.match(version):
-    bad(".claude-plugin/plugin.json: version must be MAJOR.MINOR.PATCH")
-text(".claude-plugin/plugin.json", "description", description, 1024)
+    bad("claude/.claude-plugin/plugin.json: version must be MAJOR.MINOR.PATCH")
+text("claude/.claude-plugin/plugin.json", "description", description, 1024)
 
 for path, data in (("plugin.json", plugin), (".cursor-plugin/plugin.json", cursor), ("gemini-extension.json", gemini)):
     for field, expected in (("name", name), ("version", version), ("description", description)):
         if data.get(field) != expected:
-            bad(f"{path}: {field} differs from .claude-plugin/plugin.json")
+            bad(f"{path}: {field} differs from claude/.claude-plugin/plugin.json")
 if registry.get("version") != version:
-    bad("server.json: version differs from .claude-plugin/plugin.json")
+    bad("server.json: version differs from claude/.claude-plugin/plugin.json")
 
 # Claude
 if not isinstance(claude.get("author"), dict) or not claude["author"].get("name"):
-    bad(".claude-plugin/plugin.json: author.name is missing")
+    bad("claude/.claude-plugin/plugin.json: author.name is missing")
 for field in ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
-    https(".claude-plugin/plugin.json", field, claude.get(field))
-asset(".claude-plugin/plugin.json", "icon", claude.get("icon"))
+    https("claude/.claude-plugin/plugin.json", field, claude.get(field))
+asset("claude/.claude-plugin/plugin.json", "icon", "claude/.claude-plugin/icon.png")
 if not claude.get("license") and not (ROOT / "LICENSE").is_file():
     bad("no LICENSE file and no license field")
 
 entries = market.get("plugins") or []
 if not market.get("name") or not (market.get("owner") or {}).get("name"):
     bad(".claude-plugin/marketplace.json: name and owner.name are required")
-if len(entries) != 1 or entries[0].get("name") != name or entries[0].get("source") not in ("./", "."):
-    bad(".claude-plugin/marketplace.json: expected one plugin entry with this plugin's name and source ./")
+if len(entries) != 1 or entries[0].get("name") != name or entries[0].get("source") != "./claude":
+    bad(".claude-plugin/marketplace.json: expected one plugin entry with this plugin's name and source ./claude")
 elif "version" in entries[0]:
     bad(".claude-plugin/marketplace.json: leave version out of the entry (plugin.json sets it)")
 
@@ -139,8 +139,8 @@ elif "version" in entries[0]:
 urls = {}
 server = (claude_mcp.get("mcpServers") or {}).get(name) or {}
 if server.get("type") != "http":
-    bad('.mcp.json: the server needs "type": "http"')
-urls[".mcp.json"] = server.get("url")
+    bad('claude/.mcp.json: the server needs "type": "http"')
+urls["claude/.mcp.json"] = server.get("url")
 server = (mcp.get("mcpServers") or {}).get(name) or {}
 if server.get("type") != "streamable-http":
     bad('mcp.json: the server needs "type": "streamable-http"')
@@ -151,11 +151,11 @@ remotes = registry.get("remotes") or [{}]
 urls["server.json"] = remotes[0].get("url")
 if remotes[0].get("type") != "streamable-http":
     bad('server.json: the remote needs "type": "streamable-http"')
-address = urls[".mcp.json"]
-https(".mcp.json", "url", address)
+address = urls["claude/.mcp.json"]
+https("claude/.mcp.json", "url", address)
 for path, url in urls.items():
     if url != address:
-        bad(f"{path}: the server address differs from .mcp.json ({url!r})")
+        bad(f"{path}: the server address differs from claude/.mcp.json ({url!r})")
 
 # Agent Plugins and OpenAI
 if plugin.get("$schema") != "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json":
@@ -275,6 +275,25 @@ for folder in skill_dirs:
         bad(f"{where}: no tags in a description")
     if not match.group(2).strip():
         bad(f"{where}: the body is empty")
+
+# --- the Claude folder -----------------------------------------------------
+
+# Claude's directory takes only Markdown, JSON and pictures from a publisher that
+# is not Verified, so claude/ holds the plugin alone and is the folder submitted.
+CLAUDE_FILES = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", ".mcp.json", "README.md", "LICENSE"}
+
+
+def files_in(folder: Path) -> dict[str, bytes]:
+    return {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+
+
+inside = files_in(ROOT / "claude")
+for extra in sorted(n for n in inside if n not in CLAUDE_FILES and not n.startswith("skills/")):
+    bad(f"claude/{extra}: only the plugin's own files belong in claude/")
+for missing in sorted(CLAUDE_FILES - set(inside)):
+    bad(f"claude/{missing}: missing")
+if files_in(ROOT / "claude" / "skills") != files_in(ROOT / "skills"):
+    bad("claude/skills differs from skills/: copy skills/ over it")
 
 # --- the repository --------------------------------------------------------
 

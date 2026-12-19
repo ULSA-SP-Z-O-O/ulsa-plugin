@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "ulsa",
-      "source": "./",
+      "source": "./claude",
       "description": "AI news for your industry and role, inside your assistant. Search Ulsa's archive of AI news stories, read the day's or the week's briefing and feed, see the AI Pulse, and look through a catalog of skills, MCP servers and plugins with their security scans. Read-only. Needs an Ulsa account (Free or Pro)."
     }
   ]

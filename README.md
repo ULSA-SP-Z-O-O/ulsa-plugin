@@ -16,7 +16,7 @@ I have a client call tomorrow about AI in recruiting. What should I know?
 |---|---|
 | The server | Ulsa's hosted MCP server at `https://mcp.ulsa.ai/mcp` (Streamable HTTP, OAuth 2.1). Nothing runs on your machine |
 | Skills | `skills/ai-news-briefing`, `skills/find-ai-tool`, `skills/meeting-prep`: how an assistant should use the server for those three jobs |
-| Manifests | For Claude (`.claude-plugin/`, `.mcp.json`), ChatGPT, Codex and other Agent Plugins clients (`plugin.json`, `mcp.json`), Cursor (`.cursor-plugin/`), Gemini CLI (`gemini-extension.json`, `GEMINI.md`) and the MCP Registry (`server.json`) |
+| Manifests | For Claude (the `claude/` folder, which is the whole plugin for Claude, and `.claude-plugin/marketplace.json`), ChatGPT, Codex and other Agent Plugins clients (`plugin.json`, `mcp.json`), Cursor (`.cursor-plugin/`), Gemini CLI (`gemini-extension.json`, `GEMINI.md`) and the MCP Registry (`server.json`) |
 
 The server's own code is not here. This repository holds only what an assistant needs to find and use it.
 
@@ -113,7 +113,7 @@ python scripts/make_assets.py        # redraw assets/ from the logo's pixel grid
 python scripts/build_openai_zip.py   # dist/ulsa-<version>.zip for the ChatGPT plugin portal
 ```
 
-`validate.py` runs on every push (`.github/workflows/validate.yml`). When you change the version, change it in every manifest; the check fails if they disagree.
+`validate.py` runs on every push (`.github/workflows/validate.yml`). When you change the version, change it in every manifest; the check fails if they disagree. `claude/skills` is a copy of `skills/`: change both, the check fails if they differ.
 
 ## Licence
 
