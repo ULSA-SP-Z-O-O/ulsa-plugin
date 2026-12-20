@@ -30,5 +30,3 @@ Answer "what changed in AI, and what should I do about it" from Ulsa's stories, 
 ## Daily limits
 
 Every reader has a daily allowance of requests, set by their Ulsa plan (`plan` and `daily_limits` in `get_my_profile`). A refusal with the code `mcp.rate_limited` means it is used up: tell the reader when it starts again, answer from what you already have, and do not turn it into a pitch.
-
-A refusal with the code `tier_gate.mcp` means the connector is not part of the reader's plan. Say so, and do not retry.
