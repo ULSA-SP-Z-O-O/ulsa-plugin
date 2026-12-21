@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ulsa",
-  "version": "1.0.0",
-  "description": "AI news for your industry and role, inside your assistant. Search Ulsa's archive of AI news stories, read the day's or the week's briefing and feed, see the AI Pulse, and look through a catalog of skills, MCP servers and plugins with their security scans. Read-only. Needs an Ulsa account (Free or Pro).",
+  "version": "1.0.1",
+  "description": "AI news for your industry and role, plus a catalog of AI skills, MCP servers and plugins. Ask what's new in AI in your field, search past stories with links to sources and check the AI Pulse. Describe a task, such as making slides from your notes, to find an AI tool for it, and see how to add it, what it costs and a security scan where available. Read-only. Needs an Ulsa account (Free or Pro).",
   "author": {
     "name": "ULSA sp. z o.o.",
     "email": "support@ulsa.ai",
@@ -15,17 +15,23 @@
     "ai-news",
     "news",
     "briefing",
-    "research",
     "industry",
+    "research",
+    "ai-pulse",
+    "skills",
+    "agent-skills",
     "mcp",
-    "skills"
+    "mcp-servers",
+    "plugins",
+    "ai-tools",
+    "catalog"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Ulsa",
-        "shortDescription": "AI news for your industry",
-        "longDescription": "Ulsa turns each day's AI news into short, sourced stories for professionals, sorted by industry and role. This plugin connects your assistant to your Ulsa account, read-only.\n\nWhat you can ask:\n- What changed in AI for my industry today or this week, and what to do about it.\n- What happened with a company, a model, a regulation or a trend, with links to the stories.\n- How much is changing in AI right now: the AI Pulse, overall and by industry.\n- Which skill, MCP server or plugin fits a task, what it costs, its licence and its security scan.\n- A story's share card as a picture.\n\nIt works with any Ulsa account and reads what that account can read on ulsa.ai. A daily limit of requests applies, set by your Ulsa plan.\n\nThe plugin cannot change anything in your account, and it does not receive your email address, your password or your payment details.",
+        "shortDescription": "AI news and a skills catalog",
+        "longDescription": "Ulsa turns each day's AI news into short stories for professionals, sorted by industry and role, and keeps a catalog of add-ons for AI assistants: agent skills, MCP servers and plugins. This app connects ChatGPT to your Ulsa account so you can ask about both. It is read-only.\n\nAI news\n- What changed in AI for your industry today or this week, from your own briefing or from any industry's.\n- What Ulsa has reported about a company, a model, a regulation or a trend, with a link to each story on ulsa.ai.\n- One story in full: its key points and numbers, why it matters for your role, and the outlets it draws on.\n- The AI Pulse: how much is changing in AI right now, overall and by industry.\n- Your saved stories, and a story's share card as a picture.\n\nStories are written by AI from the sources linked in each story. Check the original sources before you rely on a detail.\n\nSkills catalog\n- Find a skill, MCP server or plugin that fits a task, such as reading contracts or turning notes into slides.\n- For each entry: what it does, what it costs, its licence, how to set it up, and its security scan where available.\n- Entries are third-party software that Ulsa reviews before listing. The app describes them and never installs anything.\n\nAccount and limits\nYou need an Ulsa account, Free or Pro. The app reads what your account can read on ulsa.ai and cannot change anything in it: saving, following and editing stay on ulsa.ai. A daily request limit applies. The app does not receive your email address, your password or your payment details.",
         "developerName": "ULSA sp. z o.o.",
         "category": "Education & Research",
         "capabilities": [
@@ -33,7 +39,8 @@
           "Read full stories with their sources",
           "Daily and weekly briefings by industry",
           "The AI Pulse, overall and by industry",
-          "A catalog of AI skills, MCP servers and plugins",
+          "Find AI skills, MCP servers and plugins for a task",
+          "Security scan where available",
           "Story share cards"
         ],
         "websiteURL": "https://ulsa.ai",

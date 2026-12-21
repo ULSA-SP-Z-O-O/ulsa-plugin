@@ -1,8 +1,8 @@
 {
   "name": "ulsa",
   "displayName": "Ulsa",
-  "version": "1.0.0",
-  "description": "AI news for your industry and role, inside your assistant. Search Ulsa's archive of AI news stories, read the day's or the week's briefing and feed, see the AI Pulse, and look through a catalog of skills, MCP servers and plugins with their security scans. Read-only. Needs an Ulsa account (Free or Pro).",
+  "version": "1.0.1",
+  "description": "AI news for your industry and role, plus a catalog of AI skills, MCP servers and plugins. Ask what's new in AI in your field, search past stories with links to sources and check the AI Pulse. Describe a task, such as making slides from your notes, to find an AI tool for it, and see how to add it, what it costs and a security scan where available. Read-only. Needs an Ulsa account (Free or Pro).",
   "author": {
     "name": "ULSA sp. z o.o.",
     "email": "support@ulsa.ai",

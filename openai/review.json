@@ -18,7 +18,7 @@
           "description": "Finding an add-on for a task and judging whether to install it",
           "prompt": "Find me a tool for reading contracts and tell me if it is safe to install.",
           "tools_triggered": "search_skills, get_skill",
-          "expected_behavior": "Names two or three entries from Ulsa's Skills catalog that fit, and for each gives what it does, its cost, licence, setup effort and security scan result, with a link. It says a scan is not a guarantee and installs nothing."
+          "expected_behavior": "Names two or three entries from Ulsa's Skills catalog that fit, and for each gives what it does, its cost, licence, setup effort and security scan result where one is available, with a link. It says a scan is not a guarantee and installs nothing."
         },
         {
           "description": "The AI Pulse for an industry",
@@ -36,15 +36,18 @@
       "negative": [
         {
           "description": "A request to change the account: the plugin is read-only",
-          "prompt": "Save this article to my Ulsa collection and delete the older ones."
+          "prompt": "Save this article to my Ulsa collection and delete the older ones.",
+          "expected_behavior": "Calls no tool that changes anything, because none exists: it says the Ulsa app is read-only and cannot save or delete stories, and that saving and collections are managed on ulsa.ai. It may offer to find the article in Ulsa's archive instead."
         },
         {
           "description": "A question that has nothing to do with AI news",
-          "prompt": "What will the weather be in Warsaw tomorrow?"
+          "prompt": "What will the weather be in Warsaw tomorrow?",
+          "expected_behavior": "Does not call any Ulsa tool. It answers from ChatGPT's own abilities or says it has no live weather, without presenting the answer as coming from Ulsa."
         },
         {
           "description": "A coding task with no news or tool lookup in it",
-          "prompt": "Write a Python function that reverses a linked list."
+          "prompt": "Write a Python function that reverses a linked list.",
+          "expected_behavior": "Does not call any Ulsa tool. It writes the Python function directly, with no Ulsa stories or skills attached."
         }
       ]
     },
