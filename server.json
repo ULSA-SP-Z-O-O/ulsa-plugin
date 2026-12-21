@@ -3,7 +3,7 @@
   "name": "ai.ulsa/ulsa",
   "title": "Ulsa",
   "description": "AI news by industry and role: briefings, story search, the AI Pulse, an AI add-on catalog.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://ulsa.ai",
   "repository": {
     "url": "https://github.com/ULSA-SP-Z-O-O/ulsa-plugin",

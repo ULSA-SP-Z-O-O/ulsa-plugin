@@ -21,12 +21,12 @@ Give the user a brief they can read in two minutes before the call, built from U
 Keep it to one screen:
 
 - **The situation**, in two sentences: what is moving in AI for this industry right now.
-- **Three to five things to know**, one line each, with the date and the story's `url`.
+- **Three to five things to know**, one line each, with the date and the story's page on Ulsa.
 - **Talking points**: what the user can say, each resting on a story.
 - **Questions to ask** the other side: two or three that show the user is current.
 - **Watch out**: anything contested, unconfirmed or a day old that the user should not overstate.
 
-Numbers, dates and quotes come from the stories; mark anything else as your own reading. If a story would work well on a slide or in a message, `get_share_card` gives its picture. `get_pulse` and `get_share_card` return a picture: show it where the chat can show images, or give the reader its `image_url`.
+Numbers, dates and quotes come from the stories; mark anything else as your own reading. If a story would work well on a slide or in a message, `get_share_card` gives its picture. `get_pulse` and `get_share_card` return a picture: show it where the chat can show images; otherwise give the reader the picture from the result.
 
 ## Daily limits
 

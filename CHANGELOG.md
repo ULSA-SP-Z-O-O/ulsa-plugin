@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- `ai-news-briefing`: the line about saving and following no longer names the domain; it says the reader does it on Ulsa's website or app. Claude's directory refuses changed skill text that contains a web address.
+- `ai-news-briefing` and `meeting-prep` no longer name the `url` and `image_url` fields: they say "the story's page on Ulsa" and "the picture from the result".
+
 ## 1.0.2
 
 - The MCP server's instructions now state facts only, so the skills carry the usage guidance they used to give:
