@@ -26,7 +26,7 @@ Keep it to one screen:
 - **Questions to ask** the other side: two or three that show the user is current.
 - **Watch out**: anything contested, unconfirmed or a day old that the user should not overstate.
 
-Numbers, dates and quotes come from the stories; mark anything else as your own reading. If a story would work well on a slide or in a message, `get_share_card` gives its picture.
+Numbers, dates and quotes come from the stories; mark anything else as your own reading. If a story would work well on a slide or in a message, `get_share_card` gives its picture. `get_pulse` and `get_share_card` return a picture: show it where the chat can show images, or give the reader its `image_url`.
 
 ## Daily limits
 
