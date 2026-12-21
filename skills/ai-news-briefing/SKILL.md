@@ -9,23 +9,28 @@ Answer "what changed in AI, and what should I do about it" from Ulsa's stories, 
 
 ## Steps
 
-1. Call `get_my_profile` once. It gives the reader's industry and role and the industries they follow, each with its code. A field the user names ("for marketing") wins over the profile.
+1. Call `get_my_profile` once. It gives the reader's industry and role, the industries they follow (each with its code) and their language; use it whenever the answer should fit those. A field the user names ("for marketing") wins over the profile.
 2. Find the industry code. The codes are Ulsa's own (for example `finance_accounting`). If the field is not in the profile, `get_pulse` with `include_image: false` and no industry lists every industry with its code. Never guess a code.
 3. Pick the period from the question:
    - "today", "this morning": `today`
    - "this week", "lately", "recently": `last-7-days`
    - "last week": `last-week`
    - one date: `day` with `day` set to that date
-4. Call `get_briefing` with `scope` set to the industry code, to `all` (every industry), or to `for_you` (the reader's own mix), and the period. For a longer list call `get_feed` with the same scope and period; with the two week periods, `sort: "top"` gives the biggest stories first.
-5. Call `fetch` with the `id` of each story you will build advice on. The full story has the key points, the numbers, and why it matters to this reader's role. Two or three stories are usually enough. If a story does not open, work from its card and say so.
+4. For "what's new", call `get_briefing` with `scope` set to the industry code, to `all` (every industry), or to `for_you` (the reader's own mix), and the period. For a longer list call `get_feed` with the same scope and period; with the two week periods, `sort: "top"` gives the biggest stories first. To look for something specific (a company, a model, a regulation, a trend), call `search` instead.
+5. Search and feed results are short cards. Call `fetch` with the `id` of each story you will build advice on before relying on its details, figures or sources. The full story has the key points, the numbers, and why it matters to this reader's role. Two or three stories are usually enough. If a story does not open, work from its card and say so.
 6. If the user asked how busy things are or how fast they move, add `get_pulse` for that industry. It returns a picture as well; pass `include_image: false` when the numbers are enough.
 
 ## The answer
 
 - Lead with the two to five changes that matter most to this reader. One or two sentences each, each linked with the story's `url`.
+- Cite each story with its `url`, and name the original outlets from its `sources` when it matters (a contested claim, a number, a quote).
 - Then what to do: concrete actions, each tied to a story, sized to the time frame the user gave ("on Monday", "this quarter").
 - Keep Ulsa's facts and your advice apart. Numbers, dates and quotes come from the stories. The advice is yours: say so.
 - Do not fill gaps from memory. If Ulsa has nothing on a point, say that.
+
+## Saving and following
+
+Nothing here can change the reader's account. To save a story, follow an industry or edit their profile, send the reader to ulsa.ai.
 
 ## Daily limits
 
