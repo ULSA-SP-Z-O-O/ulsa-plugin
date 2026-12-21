@@ -5,8 +5,10 @@
 
 The ZIP holds only what the portal reads: plugin.json, mcp.json, skills/ and
 assets/. The review block (openai/review.json) is merged into the ZIP's
-plugin.json, with the demo recording's address from --demo-url, so the
-repository's own plugin.json stays the same file every other client reads.
+plugin.json, with the demo recording's address from --demo-url, and the ZIP's
+top-level description is ChatGPT's own (openai/listing.json: Claude's without
+plan names), so the repository's own plugin.json stays the same file every
+other client reads.
 
 Reviewer credentials never go in the ZIP (the portal rejects them): they are
 typed into the portal.
@@ -29,6 +31,8 @@ STAMP = (2026, 1, 1, 0, 0, 0)
 def plugin_json(demo_url: str | None) -> dict:
     plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
     extra = json.loads((ROOT / "openai" / "review.json").read_text(encoding="utf-8"))
+    listing = json.loads((ROOT / "openai" / "listing.json").read_text(encoding="utf-8"))
+    plugin["description"] = listing["description"]
     openai = plugin["extensions"]["com.openai"]
     openai["review"] = extra["review"]
     openai["publication"] = extra["publication"]

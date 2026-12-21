@@ -97,6 +97,7 @@ claude_mcp = load("claude/.mcp.json")
 plugin = load("plugin.json")
 mcp = load("mcp.json")
 review_file = load("openai/review.json")
+listing = load("openai/listing.json")
 cursor = load(".cursor-plugin/plugin.json")
 gemini = load("gemini-extension.json")
 registry = load("server.json")
@@ -117,6 +118,19 @@ for path, data in (("plugin.json", plugin), (".cursor-plugin/plugin.json", curso
             bad(f"{path}: {field} differs from claude/.claude-plugin/plugin.json")
 if registry.get("version") != version:
     bad("server.json: version differs from claude/.claude-plugin/plugin.json")
+
+# ChatGPT's ZIP carries its own top-level description (openai/listing.json):
+# Claude's, with the plan names left out of its last sentence, and nothing else.
+PLAN_TAIL, CHATGPT_TAIL = " Needs an Ulsa account (Free or Pro).", " Needs an Ulsa account."
+if set(listing) - {"_comment", "description"}:
+    bad("openai/listing.json: takes only description (and _comment)")
+if isinstance(description, str) and description.endswith(PLAN_TAIL):
+    if listing.get("description") != description[: -len(PLAN_TAIL)] + CHATGPT_TAIL:
+        bad(f"openai/listing.json: description must be Claude's, ending with {CHATGPT_TAIL.strip()!r} instead of {PLAN_TAIL.strip()!r}")
+elif listing.get("description") != description:
+    bad("openai/listing.json: description must equal claude/.claude-plugin/plugin.json's")
+if re.search(r"(?i)\b(pro|free|plans?|upgrade|pricing)\b", listing.get("description") or ""):
+    bad("openai/listing.json: no plan names in ChatGPT's description")
 
 # Claude
 if not isinstance(claude.get("author"), dict) or not claude["author"].get("name"):
