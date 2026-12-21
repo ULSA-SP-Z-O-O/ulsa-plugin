@@ -1,0 +1,4 @@
+{
+  "_comment": "ChatGPT only: the ZIP's top-level description. Claude's own, with the plan names left out of its last sentence (OpenAI's review flags plan names). scripts/validate.py checks that this is the only difference.",
+  "description": "AI news for your industry and role, plus a catalog of AI skills, MCP servers and plugins. Ask what's new in AI in your field, search past stories with links to sources and check the AI Pulse. Describe a task, such as making slides from your notes, to find an AI tool for it, and see how to add it, what it costs and a security scan where available. Read-only. Needs an Ulsa account."
+}
