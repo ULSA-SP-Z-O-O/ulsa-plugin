@@ -213,8 +213,8 @@ for case in positive:
     if not all(isinstance(case.get(k), str) and case[k] for k in ("description", "prompt", "tools_triggered", "expected_behavior")):
         bad("openai/review.json: a positive case needs description, prompt, tools_triggered and expected_behavior")
 for case in negative:
-    if not all(isinstance(case.get(k), str) and case[k] for k in ("description", "prompt")):
-        bad("openai/review.json: a negative case needs description and prompt")
+    if not all(isinstance(case.get(k), str) and case[k] for k in ("description", "prompt", "expected_behavior")):
+        bad("openai/review.json: a negative case needs description, prompt and expected_behavior")
 if "test_credentials" in json.dumps(review_file) or "reviewer_instructions" in json.dumps(review_file):
     bad("openai/review.json: credentials and reviewer instructions go in the portal, never in a file")
 if "demo_recording_url" in review:

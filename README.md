@@ -72,7 +72,7 @@ All twelve tools are read-only.
 | `get_share_card` | A story's share card as a picture |
 | `search_skills` | Skills, MCP servers and plugins that fit a task |
 | `list_skills` | The Skills catalog, with filters |
-| `get_skill` | One catalog entry: what it does, how to add it, cost, licence, security scan |
+| `get_skill` | One catalog entry: what it does, how to add it, cost, licence, security scan where available |
 
 ## Plans
 
