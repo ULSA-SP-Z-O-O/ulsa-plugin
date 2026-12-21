@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ulsa",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "AI news for your industry and role, plus a catalog of AI skills, MCP servers and plugins. Ask what's new in AI in your field, search past stories with links to sources and check the AI Pulse. Describe a task, such as making slides from your notes, to find an AI tool for it, and see how to add it, what it costs and a security scan where available. Read-only. Needs an Ulsa account (Free or Pro).",
   "author": {
     "name": "ULSA sp. z o.o.",
