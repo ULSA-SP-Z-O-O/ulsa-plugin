@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4
+
+- The display name is now "Ulsa: AI News & Tools" in Claude, ChatGPT and the MCP Registry, so a search for "news" or "tools" in a directory can match it. The plugin's id stays `ulsa`.
+- ChatGPT's short description and the MCP Registry's description say "AI tools".
+- To enter by hand in Claude's directory portal, where both changes are reviewed again:
+  - Name: Ulsa: AI News & Tools
+  - Tagline: The latest AI news for your industry and role, with links to sources, plus AI tools matched to your task: agent skills, MCP servers and plugins.
+
 ## 1.0.3
 
 - `ai-news-briefing`: the line about saving and following no longer names the domain; it says the reader does it on Ulsa's website or app. Claude's directory refuses changed skill text that contains a web address.
